@@ -5,24 +5,24 @@
  Option Explicit
 
  Sub UpdateIndexes(path As String)
-     &apos;&apos;&apos;Update indexes, such as for the table of contents&apos;&apos;&apos;
+     '''Update indexes, such as for the table of contents'''
      Dim doc As Object
      Dim args()
 
-     doc = StarDesktop.loadComponentFromUrl(convertToUrl(path), &quot;_default&quot;, 0, args())
+     doc = StarDesktop.loadComponentFromUrl(convertToUrl(path), "_default", 0, args())
 
      Dim i As Integer
 
-     With doc &apos; Only process Writer documents
-	 If .supportsService(&quot;com.sun.star.text.GenericTextDocument&quot;) Then
+     With doc ' Only process Writer documents
+	 If .supportsService("com.sun.star.text.GenericTextDocument") Then
 	     For i = 0 To .getDocumentIndexes().count - 1
 		 .getDocumentIndexes().getByIndex(i).update()
 	     Next i
 	 End If
-     End With &apos; ThisComponent
+     End With ' ThisComponent
 
      doc.store()
      doc.close(True)
 
- End Sub &apos; UpdateIndexes
+ End Sub ' UpdateIndexes
 </script:module>
